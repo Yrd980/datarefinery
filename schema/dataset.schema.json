@@ -28,7 +28,7 @@
     "model_hint": { "type": "string" },
     "date": { "type": "string", "format": "date" },
     "source_path": { "type": "string" },
-    "source_url": { "type": "string", "format": "uri", "nullable": true },
+    "source_url": { "type": ["string", "null"], "format": "uri" },
     "license": { "type": "string" },
     "system_text": { "type": "string" },
     "tokens": { "type": "integer", "minimum": 0 },
