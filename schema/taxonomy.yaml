@@ -1,0 +1,33 @@
+capabilities:
+  - tool_use.json
+  - tool_use.fn_call
+  - browsing
+  - vision_in
+  - image_gen
+  - code_exec
+
+sections:
+  - ROLE
+  - GOALS
+  - TOOLS
+  - POLICIES
+  - FORMAT
+  - STYLE
+  - CONTEXT
+  - LIMITS
+
+style:
+  - terse
+  - socratic
+  - formal
+  - numbered_rules
+  - md_fences
+
+domain:
+  - coding_assistant
+  - research_assistant
+  - customer_support
+  - data_analysis
+  - creative_writing
+  - moderation
+

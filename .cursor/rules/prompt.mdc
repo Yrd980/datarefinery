@@ -1,0 +1,67 @@
+---
+description:
+globs:
+alwaysApply: false
+---
+
+Mission: implement a deterministic, rule-based dataset refinery for leaked system prompts. No generative labeling; rely on regex/rules.
+
+Language/Env: use uv Python 3.11; POSIX paths. Create a minimal pyproject.toml with: pydantic, orjson, python-slugify, simhash, rapidfuzz, jsonschema, typer, rich, tiktoken (or transformers tokenizer), xxhash, pytest.
+
+Repo layout (must match exactly):
+
+datarefinery/
+  Makefile
+  manifest.yaml
+  schema/
+    dataset.schema.json
+    taxonomy.yaml
+  raw/
+  build/
+    parsed.jsonl
+    normalized.jsonl
+    tagged.jsonl
+    paired.jsonl
+  data/
+    train.jsonl
+    val.jsonl
+    test.jsonl
+  cards/
+    DATASET_CARD.md
+  scripts/
+    00_collect.py
+    10_parse.py
+    20_normalize.py
+    30_tag.py
+    40_spec.py
+    50_pairs.py
+    60_qc_split_pack.py
+    util_text.py
+  tests/
+    test_parser.py
+    test_tagger.py
+    test_schema.py
+
+Determinism: do not call LLMs at build time. All labels from rules/regex. All randomness must be seeded → SEED=20250811.
+
+I/O contracts:
+
+Each script is a CLI (typer) reading build/*.jsonl and writing the next stage. JSONL records must be one line, UTF-8, no trailing commas.
+
+Each record validates against schema/dataset.schema.json at the end of the pipeline.
+
+Identifiers:
+
+id = "{vendor}_{model_hint}_{date}__{xxhash64(system_text)}".
+
+hash = "sha256:{…}" of system_text.
+
+Tokenization: use tiktoken (fallback: GPT-4o encoding) or transformers Llama tokenizer; keep it consistent across scripts.
+
+Quality gates: reject items with tokens < 120 or > 1500, or missing ≥3 canonical sections. Exclude flags.sensitive=true from train.
+
+Split policy: stratify by vendor (80/10/10), secondary balance by capabilities. No file leakage between splits.
+
+Style: small, composable functions; 100% unit-tested for parser/tagger/schema. Prefer pure functions over side effects.
+
+Definition of Done: make all succeeds; pytest -q green; jsonschema validation passes for data/*.jsonl; dataset card rendered.

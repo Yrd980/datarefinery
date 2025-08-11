@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schema/dataset.schema.json",
+  "title": "Dataset Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "vendor",
+    "model_hint",
+    "date",
+    "source_path",
+    "license",
+    "system_text",
+    "tokens",
+    "sections",
+    "capabilities",
+    "domain",
+    "style",
+    "flags",
+    "hash",
+    "split",
+    "task_views"
+  ],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "vendor": { "type": "string", "minLength": 1 },
+    "model_hint": { "type": "string" },
+    "date": { "type": "string", "format": "date" },
+    "source_path": { "type": "string" },
+    "source_url": { "type": "string", "format": "uri", "nullable": true },
+    "license": { "type": "string" },
+    "system_text": { "type": "string" },
+    "tokens": { "type": "integer", "minimum": 0 },
+    "sections": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 0
+    },
+    "domain": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "style": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 0
+    },
+    "safety": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 0
+    },
+    "formatting": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 0
+    },
+    "flags": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sensitive": { "type": "boolean" },
+        "placeholder_found": { "type": "boolean" },
+        "too_short": { "type": "boolean" },
+        "too_long": { "type": "boolean" }
+      },
+      "required": ["sensitive", "placeholder_found", "too_short", "too_long"]
+    },
+    "hash": { "type": "string" },
+    "split": { "type": "string", "enum": ["train", "dev", "test"] },
+    "task_views": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gen": { "type": "string" },
+        "rewrite": { "type": "string" },
+        "critique": { "type": "string" }
+      },
+      "required": ["gen", "rewrite", "critique"]
+    }
+  }
+}
+
+

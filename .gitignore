@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.python-version
+.venv/
+venv/
+
+# Build
+build/
+dist/
+
+# Editors/OS
+.DS_Store
+*.swp
+
+# Coverage
+.coverage*
+htmlcov/
+
+# Local data/artifacts
+data/
+artifacts/
+*.log
+
